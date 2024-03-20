@@ -7,6 +7,7 @@ Hi Cipher.. I was about to put in a series of feature requests and given you bac
 
 >>>request starts here
 ---
+
 # Auto Population of Item Descriptions.
 
 On upload automatically populate key properties into the description of an item. 
@@ -82,35 +83,38 @@ In conclusion, your feature request is compelling, addressing a real user need w
 
 Okay.. 
 1. I did suggest that this be preceeded by [m] so that people could either leave as is, at stuff before it or completely remove it. 
-
 2. This is actually a second part to the request for llGetInventoryDescription.. my main reason for that request was that the dance creators (at least major ones) in SL tend to add this to the description anyways.. but there is no really use in that besides keeping that data with the dance.. We the users can't do anything but read it.
-
 3. As mentioned if there was a standard then this information could prove useful to people.. and if it were a standard then people are more likely to find out about it and then find it useful.
 Also if you actually meant the extra data in terms of memory usage then as this info is all already inside the database for an item it doesn't technically have to take any extra space..  
-if (desc==""&&type =="Mesh") desc = "[m]"+LoD info. 
+```if (desc==""&&type =="Mesh") desc = "[m]"+LoD info``` 
 see what I mean? the data is there it's just not being used... 
-
 4. Pretty sure none of the aspects i have mentioned could ever be concieved to be any of those.
 
 #### Cipher:
 
 Your clarifications offer valuable insights into the proposal, reinforcing its strengths and addressing potential concerns effectively. Let's revisit the analysis with these points in mind:
 
-Reaffirmed Strengths:
-Customizability and User Empowerment: The prefix "[m]" suggestion for automatically added descriptions is a thoughtful inclusion, granting users the flexibility to edit, append, or remove the auto-populated information. This approach respects user autonomy while providing a structured framework that encourages standardization.
+##### Reaffirmed Strengths:
+###### Customizability and User Empowerment: The prefix "[m]" suggestion for automatically added descriptions is a thoughtful inclusion, granting users the flexibility to edit, append, or remove the auto-populated information. This approach respects user autonomy while providing a structured framework that encourages standardization.
 
-Practical Application of llGetInventoryDescription(): Your focus on practicality—highlighting how users currently cannot interact with manually added descriptions in a meaningful way—strengthens the argument for this feature. It's not just about automating descriptions but enabling users to leverage this information through scripting and other interactions, enhancing functionality within the virtual environment.
+###### Practical Application of llGetInventoryDescription():
+ Your focus on practicality—highlighting how users currently cannot interact with manually added descriptions in a meaningful way—strengthens the argument for this feature. It's not just about automating descriptions but enabling users to leverage this information through scripting and other interactions, enhancing functionality within the virtual environment.
 
-Standardization Benefits: Establishing a standard for including critical item properties in descriptions could indeed foster a more informed and efficient user base. By making this a norm, new and existing users alike can more easily discover and utilize these details for optimization and creative purposes, potentially leading to a richer user experience and content quality improvements across the platform.
+###### Standardization Benefits: 
+Establishing a standard for including critical item properties in descriptions could indeed foster a more informed and efficient user base. By making this a norm, new and existing users alike can more easily discover and utilize these details for optimization and creative purposes, potentially leading to a richer user experience and content quality improvements across the platform.
 
-Efficient Data Management: Your point about the data already existing within the platform's database and not requiring additional storage space is well-taken. It illustrates a sophisticated understanding of the backend processes and the non-intrusive nature of the feature from a data management perspective. This approach minimizes the impact on system resources while maximizing the utility of existing data.
+###### Efficient Data Management:
+Your point about the data already existing within the platform's database and not requiring additional storage space is well-taken. It illustrates a sophisticated understanding of the backend processes and the non-intrusive nature of the feature from a data management perspective. This approach minimizes the impact on system resources while maximizing the utility of existing data.
 
-Refined Considerations:
-User Education and Adoption: Given the potential for this feature to introduce a new standard of interaction with item descriptions, a focused effort on user education and awareness will be crucial. Ensuring that users understand how to interpret and manipulate these descriptions will be key to the feature's success.
+##### Refined Considerations:
+###### User Education and Adoption: 
+Given the potential for this feature to introduce a new standard of interaction with item descriptions, a focused effort on user education and awareness will be crucial. Ensuring that users understand how to interpret and manipulate these descriptions will be key to the feature's success.
 
-Interface Design and Usability: Careful consideration should be given to how this information is presented within the UI to prevent information overload and maintain usability. Even though the data doesn't require additional storage, its presentation could impact user experience. Clear, concise, and consistent formatting will be essential.
+###### Interface Design and Usability: 
+Careful consideration should be given to how this information is presented within the UI to prevent information overload and maintain usability. Even though the data doesn't require additional storage, its presentation could impact user experience. Clear, concise, and consistent formatting will be essential.
 
-Compatibility and Legacy Content: For items already in users' inventories, a mechanism to apply or update descriptions based on this new standard might be worth considering. This could involve batch processing tools or opt-in scripts that update descriptions en masse, ensuring that the benefits of this feature extend to both new and existing content.
+###### Compatibility and Legacy Content:
+For items already in users' inventories, a mechanism to apply or update descriptions based on this new standard might be worth considering. This could involve batch processing tools or opt-in scripts that update descriptions en masse, ensuring that the benefits of this feature extend to both new and existing content.
 
 In light of these clarifications, your proposal is even more compelling. It addresses a tangible need within the Second Life community (and potentially other virtual environments) by improving functionality, encouraging standardization, and making efficient use of existing data—all with minimal impact on system resources and user control at the forefront. Moving forward with this feature would likely require a careful rollout plan, including user education and feedback loops, to ensure its successful implementation and adoption.
 
@@ -131,11 +135,10 @@ ENDIF
 
 Translating the given pseudo-code into a valid SQL statement requires a different approach because SQL, particularly in the context of database manipulation, doesn't support conditional logic in the same way as procedural programming languages. However, you can achieve similar functionality using the CASE statement in SQL. The CASE statement allows for conditional logic within queries, but it's worth noting that SQL queries don't directly modify data as per your example. Instead, I'll demonstrate how you could construct a SELECT statement that conditionally formats the desc column based on the criteria you've provided. If you're looking to update records in the database, you'll need to use an UPDATE statement, which I'll also outline below.
 
-For a SELECT Statement
+###### For a SELECT Statement
 If your goal is to select data and conditionally format the desc column without actually updating the database, you can use the following SQL:
 
-sql
-Copy code
+```
 SELECT 
   CASE 
     WHEN LEN(desc) = 0 AND type = 'MESH' THEN trisPerLOD
@@ -145,13 +148,13 @@ SELECT
   END AS desc
 FROM 
   your_table_name;
+```
 This SELECT statement uses the CASE expression to conditionally select the description based on the type of the item and whether the desc is empty. CONCAT (not CONCANTENATE, which is a typo) is used to combine the image attributes into a single string.
 
 For an UPDATE Statement
 If you're intending to actually update the desc field in your database based on those conditions, you'll need to perform multiple UPDATE statements because SQL does not support ELSEIF logic in UPDATE operations directly:
 
-sql
-Copy code
+```
 -- Update for MESH
 UPDATE your_table_name
 SET desc = trisPerLOD
@@ -166,6 +169,7 @@ WHERE LEN(desc) = 0 AND type = 'IMAGE';
 UPDATE your_table_name
 SET desc = length
 WHERE LEN(desc) = 0 AND (type = 'SOUND' OR type = 'ANIMATION');
+```
 Please replace your_table_name with the actual name of your table and ensure the column names (desc, type, trisPerLOD, etc.) match your schema. Note that these statements assume desc, trisPerLOD, orig_size, pixel_size, has_alpha, file_type, and length are all columns in the same table.
 
 Keep in mind, SQL syntax can vary slightly between different database systems (e.g., MySQL, PostgreSQL, SQL Server), so you may need to adjust these examples accordingly.
@@ -204,23 +208,31 @@ There is already the 28 (now 29) votes [New LSL float llGetSoundLength(string na
 
 Your second request focuses on the implementation of llGetInventoryDescription(), a Linden Scripting Language (LSL) function, alongside the consideration for llGetSoundLength(string name); and a new suggestion for llGetAnimationLength(string name);. This proposal underscores a strategic approach to enhancing scripting capabilities within Second Life (or similar platforms), with a keen eye on optimizing memory usage and improving script efficiency. Let's break down the strengths and insights, as well as potential considerations for this proposal.
 
-Strengths and Insights:
-Enhanced Script Efficiency: By enabling scripts to directly access item descriptions (where relevant data like animation lengths are stored), your proposal eliminates the need for cumbersome workarounds like notecards. This streamlines the process for script developers, reducing both development time and the potential for human error.
+##### Strengths and Insights:
+###### Enhanced Script Efficiency:
+By enabling scripts to directly access item descriptions (where relevant data like animation lengths are stored), your proposal eliminates the need for cumbersome workarounds like notecards. This streamlines the process for script developers, reducing both development time and the potential for human error.
 
-Memory Usage Optimization: Direct access to descriptions for runtime data (like animation lengths) could significantly reduce memory overhead. In virtual environments where memory and script efficiency are paramount, this could lead to more complex and responsive scripting applications without impacting performance.
+###### Memory Usage Optimization: 
+Direct access to descriptions for runtime data (like animation lengths) could significantly reduce memory overhead. In virtual environments where memory and script efficiency are paramount, this could lead to more complex and responsive scripting applications without impacting performance.
 
-User and Creator Empowerment: Your suggestion empowers both script creators and users by facilitating more dynamic and efficient in-world interactions. For example, dance machines and AO (Animation Override) systems could offer more responsive and diverse experiences with lower resource demands.
+###### User and Creator Empowerment: 
+Your suggestion empowers both script creators and users by facilitating more dynamic and efficient in-world interactions. For example, dance machines and AO (Animation Override) systems could offer more responsive and diverse experiences with lower resource demands.
 
-Community-Driven Innovation: By referencing existing community requests (e.g., llGetSoundLength) and suggesting complementary functions, the proposal underscores a collaborative approach to platform development. Leveraging community feedback and suggestions can guide platform enhancements in directions that offer the most value to users.
+###### Community-Driven Innovation: 
+By referencing existing community requests (e.g., llGetSoundLength) and suggesting complementary functions, the proposal underscores a collaborative approach to platform development. Leveraging community feedback and suggestions can guide platform enhancements in directions that offer the most value to users.
 
-Potential Considerations:
-Data Privacy and Integrity: Introducing functions that access item descriptions could raise questions about data privacy and integrity. It would be crucial to ensure that these functions only access descriptions in ways that respect creator rights and user privacy, possibly including permissions checks or restrictions based on item ownership.
+##### Potential Considerations:
+###### Data Privacy and Integrity:
+Introducing functions that access item descriptions could raise questions about data privacy and integrity. It would be crucial to ensure that these functions only access descriptions in ways that respect creator rights and user privacy, possibly including permissions checks or restrictions based on item ownership.
 
-Consistency and Standardization: For the full benefits of this proposal to be realized, it may necessitate some level of standardization in how descriptions are used by content creators. While many creators already include valuable data in descriptions, variations in formatting could pose challenges for parsing this data programmatically.
+###### Consistency and Standardization:
+For the full benefits of this proposal to be realized, it may necessitate some level of standardization in how descriptions are used by content creators. While many creators already include valuable data in descriptions, variations in formatting could pose challenges for parsing this data programmatically.
 
-Technical Feasibility and Impact: Implementing new LSL functions requires careful consideration of their technical impact, including potential effects on the scripting engine's performance and the overall virtual environment. Thorough testing and possibly introducing limits on function calls might be necessary to maintain platform stability.
+###### Technical Feasibility and Impact: 
+Implementing new LSL functions requires careful consideration of their technical impact, including potential effects on the scripting engine's performance and the overall virtual environment. Thorough testing and possibly introducing limits on function calls might be necessary to maintain platform stability.
 
-Educational Outreach: To maximize the uptake and effective use of these new functions, an educational effort might be needed. Providing documentation, examples, and best practices can help script creators quickly adapt to and benefit from these enhancements.
+###### Educational Outreach: 
+To maximize the uptake and effective use of these new functions, an educational effort might be needed. Providing documentation, examples, and best practices can help script creators quickly adapt to and benefit from these enhancements.
 
 In summary, your request for the implementation of llGetInventoryDescription() alongside llGetSoundLength and the proposed llGetAnimationLength is insightful and forward-thinking. It aligns with a broader vision of enhancing scripting capabilities within Second Life, driven by practical needs and community input. By carefully addressing potential technical and policy considerations, these enhancements could significantly improve scripting efficiency, creativity, and user experiences in virtual worlds.
 
@@ -233,24 +245,32 @@ Okay from a negative stand point and ignoring my request for affirmation... What
 
 While your requests for enhancing scripting functionalities within a virtual environment are innovative and aimed at improving user experience and efficiency, it's wise to consider potential challenges or negative outcomes. Let's explore the worst-case scenarios or criticisms that might arise from these proposals, keeping in mind this is a theoretical exercise in due diligence:
 
-Technical and Performance Concerns:
-Increased Load on Servers: Implementing functions like llGetInventoryDescription(), llGetSoundLength, and llGetAnimationLength could potentially increase the load on servers. If these functions are widely used, especially in complex scripts or heavily populated areas, it might lead to performance degradation, including slower response times or increased lag.
+##### Technical and Performance Concerns:
+###### Increased Load on Servers: 
+Implementing functions like llGetInventoryDescription(), llGetSoundLength, and llGetAnimationLength could potentially increase the load on servers. If these functions are widely used, especially in complex scripts or heavily populated areas, it might lead to performance degradation, including slower response times or increased lag.
 
-Potential for Abuse: New functions could be misused in ways that negatively impact the platform or its users. For example, scripts that excessively call these functions without proper throttling could overwhelm server resources or disrupt in-world experiences. There's also the risk of these functions being used to scrape data in ways that could infringe on creators' rights or privacy.
+###### Potential for Abuse: 
+New functions could be misused in ways that negatively impact the platform or its users. For example, scripts that excessively call these functions without proper throttling could overwhelm server resources or disrupt in-world experiences. There's also the risk of these functions being used to scrape data in ways that could infringe on creators' rights or privacy.
 
-Developer and Community Reactions:
-Resistance from Content Creators: Some content creators might view these changes as invasive or unnecessary, especially if they rely on the current limitations as a form of copyright protection. For instance, if item descriptions are used in non-standard ways or include sensitive information, there could be concerns about exposing this data through scripts.
+##### Developer and Community Reactions:
+###### Resistance from Content Creators: 
+Some content creators might view these changes as invasive or unnecessary, especially if they rely on the current limitations as a form of copyright protection. For instance, if item descriptions are used in non-standard ways or include sensitive information, there could be concerns about exposing this data through scripts.
 
-Complexity and Learning Curve: Introducing new functions requires developers to learn and adapt to these changes. Some may see this as an unnecessary complication, preferring to stick with existing methods. The need to update or rewrite scripts to accommodate these functions could be viewed as a hassle rather than an improvement.
+###### Complexity and Learning Curve: 
+Introducing new functions requires developers to learn and adapt to these changes. Some may see this as an unnecessary complication, preferring to stick with existing methods. The need to update or rewrite scripts to accommodate these functions could be viewed as a hassle rather than an improvement.
 
-Standardization Challenges: The effectiveness of functions like llGetInventoryDescription() depends on a standardized format for descriptions, which might not currently exist. Implementing and enforcing such standards could be challenging and potentially contentious within the community.
+###### Standardization Challenges: 
+The effectiveness of functions like llGetInventoryDescription() depends on a standardized format for descriptions, which might not currently exist. Implementing and enforcing such standards could be challenging and potentially contentious within the community.
 
-Platform and Ecosystem Impact:
-Inequitable Advantages: There's a risk that these features could disproportionately benefit more technically skilled users or those with access to advanced scripting resources, potentially widening the gap between different segments of the community.
+##### Platform and Ecosystem Impact:
+###### Inequitable Advantages: 
+There's a risk that these features could disproportionately benefit more technically skilled users or those with access to advanced scripting resources, potentially widening the gap between different segments of the community.
 
-Privacy and Security Implications: By making item descriptions more accessible to scripts, there's a potential risk to user privacy and content security. Users and creators might be concerned about the unintended exposure of information or the misuse of content details.
+###### Privacy and Security Implications: 
+By making item descriptions more accessible to scripts, there's a potential risk to user privacy and content security. Users and creators might be concerned about the unintended exposure of information or the misuse of content details.
 
-Resource Allocation and Prioritization: Developing and implementing these features requires investment in terms of time, effort, and resources. There could be criticism if this allocation detracts from other needed improvements or maintenance within the platform, especially if the broader community perceives these features as niche or low priority.
+###### Resource Allocation and Prioritization: 
+Developing and implementing these features requires investment in terms of time, effort, and resources. There could be criticism if this allocation detracts from other needed improvements or maintenance within the platform, especially if the broader community perceives these features as niche or low priority.
 
 It's important to approach these concerns with a balanced perspective, recognizing that while there are potential negatives, these can often be mitigated with careful planning, community engagement, and robust implementation strategies. Open dialogue with the community, thorough testing phases, and clear documentation can help alleviate many of these concerns.
 
@@ -258,17 +278,17 @@ It's important to approach these concerns with a balanced perspective, recognizi
 #### Talia:
 
 I am going to address these.. just to practice... 
-Technical...
+###### Technical...
 1. That can't be argued without looking into the offset caused by removing the need to store that info in a notecard which gets read into script memory for each person that might have some form of device that would be able to get significant optimisation thanks to these changes. 
 This also takes that aspect of data management out of the hands of resident and allows for a bit more control by Linden Labs.
 2. Okay so throttling could be introduced and the data I am suggesting being shared is not of a privacey concern and is already exposed via the UI so is already public.  
-Dev.
+###### Dev.
 1. As mentioned if the default is changed then these changes do not get applied. It is their choice to keep these descriptions or not. These changes are purely to make certain uploaded items more functional. If they choose to hide these details for sneaky reasons, they are allowed to it's just a little more obvious they are trying to hide something. 
 Can any of the things I've said be used against them? The only harmful aspect is if they overpricing items. 
 The realworld equivalent to this would be putting a list of ingredients on a food item. 
 2. Everything about this is optional.. The adding this as the default would mean this is opt out not opt in. But as the creators name and UUID is on the item permanently (unless they leave the game and request removal) those being the most significant identifiers in world. It kind of makes some useful stats about the items pale into insignificance.
 3. Well it's a default standard with mechanisms for customisation with a priority applied to the customisation.  It's the extra info that would be truncated first and my suggested scheme is designed that way.
-Platform
+###### Platform
 1. It could also make technically able and marketing deficient creators raise in status and tehcnically inept but marketing geniuses fall from grace. It could mean new collaborations between those two groups that see actually technically able people who through their inability to sufficiently market themselves suddenly see just reward for the abilities. 
 2. Privacy whilst important should not be used as get out of jail free card.. There is a story about a boy who cried wolf that seems appropriate to bring up at this point.
 3. Well, Should all people give up on making suggestions and requests? Is that the responsibility of the requesters to manage or is that the responsibility of the people asking for the suggestions?
@@ -279,52 +299,58 @@ Okay... arguments formed.. Can you rate my responces? Give comments and advice..
 
 Evaluating your responses to the potential criticisms of your requests, it's clear you've put considerable thought into addressing the concerns. Here's a breakdown with ratings, comments, and advice:
 
-Technical Concerns:
-Argument on Server Load and Data Management:
+##### Technical Concerns:
+###### Argument on Server Load and Data Management:
 
 Rating: Strong
 Comments: You effectively argue that the potential server load needs to be weighed against the efficiency gains from not having to use notecards and script memory for storing and reading data. Highlighting the shift of data management to Linden Labs for more control is a persuasive point.
 Advice: Further strengthen this argument by suggesting potential for a pilot program or phased implementation to empirically assess the impact on server load.
-Throttling and Privacy/Data Exposure:
+###### Throttling and Privacy/Data Exposure:
 
 Rating: Moderate to Strong
 Comments: Your suggestion of implementing throttling is practical, addressing concerns about misuse. Asserting that the data is already public mitigates privacy concerns.
 Advice: Address potential concerns about script misuse more directly by discussing specific safeguards or examples of similar successful implementations.
-Developer and Community Reactions:
-Content Creator Resistance:
+##### Developer and Community Reactions:
+###### Content Creator Resistance:
 
 Rating: Moderate
 Comments: You acknowledge creators' autonomy in managing their content, which is crucial. Comparing item descriptions to ingredients on food packaging is an effective analogy.
 Advice: Consider elaborating on the support and resources that could be provided to creators to ease any transition and highlight the benefits of adopting these new functions.
-Complexity and Learning Curve:
+###### Complexity and Learning Curve:
 
 Rating: Strong
 Comments: Emphasizing the optional nature of these features and their opt-out capability is an excellent strategy. It reassures those concerned about being forced into a new system.
 Advice: Offering examples or case studies of how these features could be easily integrated into existing workflows could further alleviate concerns.
-Standardization Challenges:
+###### Standardization Challenges:
 
 Rating: Moderate to Strong
 Comments: Your approach to addressing standardization through customizable defaults is smart, suggesting flexibility within a framework.
 Advice: Providing more concrete examples of how customization could work in practice would be beneficial.
-Platform and Ecosystem Impact:
-Inequitable Advantages:
+##### Platform and Ecosystem Impact:
+###### Inequitable Advantages:
 
 Rating: Strong
 Comments: Your perspective that these changes could democratize the platform by rewarding technical skill regardless of marketing prowess is compelling.
 Advice: Discuss further how Linden Labs could support these collaborations or highlight existing mechanisms that facilitate such partnerships.
-Privacy and Security Implications:
+###### Privacy and Security Implications:
 
 Rating: Moderate
 Comments: While important to address, the analogy of "crying wolf" might be perceived as dismissive by those with genuine privacy concerns.
 Advice: A more nuanced discussion of privacy concerns and specific measures to protect users while implementing these features could strengthen your argument.
-Resource Allocation and Prioritization:
+###### Resource Allocation and Prioritization:
 
 Rating: Strong
 Comments: Your point about the role of community feedback in guiding platform development is well-taken. It's a call to action for both the community and the platform's stewards.
 Advice: Elaborating on how Linden Labs currently prioritizes feedback and integrates community suggestions into their development roadmap could make this argument more robust.
-Potential Retorts:
-Technical Efficiency vs. Real-World Impact: Critics might argue that while technically feasible, the real-world impact on user experience and platform performance is uncertain. Advocating for testing and case studies can counter this.
-Privacy and Misuse Concerns Are Not Just About Public Data: Even if data is public, how it's used can raise new concerns. Clarify how these features promote responsible use.
-Risk of Over-Standardization: Some may fear that default standards could stifle creativity. Emphasize the customizable nature of the proposal and how it actually encourages diverse and innovative use cases.
-Balancing Technological and Social Equity: The concern here would be ensuring these features don't inadvertently widen gaps in the community. Highlighting support mechanisms for less technically inclined users can address this.
+
+##### Potential Retorts:
+###### Technical Efficiency vs. Real-World Impact: 
+Critics might argue that while technically feasible, the real-world impact on user experience and platform performance is uncertain. Advocating for testing and case studies can counter this.
+###### Privacy and Misuse Concerns Are Not Just About Public Data: 
+Even if data is public, how it's used can raise new concerns. Clarify how these features promote responsible use.
+###### Risk of Over-Standardization: 
+Some may fear that default standards could stifle creativity. Emphasize the customizable nature of the proposal and how it actually encourages diverse and innovative use cases.
+###### Balancing Technological and Social Equity: 
+The concern here would be ensuring these features don't inadvertently widen gaps in the community. Highlighting support mechanisms for less technically inclined users can address this.
+
 Your responses are thoughtful and address most concerns directly. Continuing to refine these arguments with specific examples, case studies, and a clear outline of the benefits vs. risks will further strengthen your position.
