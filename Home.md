@@ -1,2 +1,2 @@
 Files:
-[Inventory Item Discussion with Cipher]
+[[Inventory Item Discussion with Cipher]]
