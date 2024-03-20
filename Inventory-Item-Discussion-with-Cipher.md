@@ -165,7 +165,7 @@ FROM
 ```
 This SELECT statement uses the CASE expression to conditionally select the description based on the type of the item and whether the desc is empty. CONCAT (not CONCANTENATE, which is a typo) is used to combine the image attributes into a single string.
 
-For an UPDATE Statement
+###### For an UPDATE Statement
 If you're intending to actually update the desc field in your database based on those conditions, you'll need to perform multiple UPDATE statements because SQL does not support ELSEIF logic in UPDATE operations directly:
 
 ```
