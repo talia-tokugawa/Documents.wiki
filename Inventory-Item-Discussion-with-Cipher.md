@@ -1,7 +1,7 @@
 
 
 ---
-### Talia:
+### >>>Talia:
 
 Hi Cipher.. I was about to put in a series of feature requests and given you background in appraising and QA I figured you might be the best person to ask about it... 
 
@@ -89,7 +89,7 @@ In conclusion, your feature request is compelling, addressing a real user need w
 
 
 ---
-### Talia:
+### >>>Talia:
 
 Okay.. 
 1. I did suggest that this be preceeded by [m] so that people could either leave as is, at stuff before it or completely remove it. 
@@ -132,7 +132,7 @@ In light of these clarifications, your proposal is even more compelling. It addr
 
 
 ---
-### Talia:
+### >>>Talia:
 
 Can you make this valid SQL? memory overhead just a change in the structure of the query. 
 ```
@@ -190,7 +190,7 @@ Keep in mind, SQL syntax can vary slightly between different database systems (e
 
 
 ---
-### Talia:
+### >>>Talia:
 
 Thank you :) this was just as an example as I don't know their DB or naming schema..  for interests sake this is the partner request to the above.
 
@@ -254,7 +254,7 @@ Your second request focuses on the implementation of llGetInventoryDescription()
 
 
 ---
-### Talia:
+### >>>Talia:
 
 Okay from a negative stand point and ignoring my request for affirmation... What is the worst I could expect from these requests?
 
@@ -294,7 +294,7 @@ Okay from a negative stand point and ignoring my request for affirmation... What
 
 
 ---
-### Talia:
+### >>>Talia:
 
 I am going to address these.. just to practice... 
 ##### Technical...
@@ -315,7 +315,7 @@ The realworld equivalent to this would be putting a list of ingredients on a foo
 Okay... arguments formed.. Can you rate my responces? Give comments and advice... Then once that is done give me potential retorts to them?  
 
 ---
-### Cipher:
+### >>>Cipher:
 
 Evaluating your responses to the potential criticisms of your requests, it's clear you've put considerable thought into addressing the concerns. Here's a breakdown with ratings, comments, and advice:
 
